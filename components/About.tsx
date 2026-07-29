@@ -22,6 +22,17 @@ const skillGroups = [
 
 const experience = [
   {
+    role: "Software Developer",
+    company: "Midwest Auto Group",
+    type: "Auto Dealership · St. Louis, MO",
+    period: "Jul 2026 - Present",
+    bullets: [
+      "Built MAGIC, a full-stack Next.js + TypeScript internal tool that auto-generates filled PDF sale documents, replacing the dealership's manual paperwork process.",
+      "Engineered a Prisma + PostgreSQL backend with NextAuth and role-based access, plus a CLI pipeline that syncs DealerCenter inventory exports into a shared database.",
+      "Integrated the OpenAI API to power an AI assistant for natural-language inventory queries and marketing-listing generation.",
+    ],
+  },
+  {
     role: "Software Engineer Intern",
     company: "Early-Stage Stealth Startup",
     type: "Scheduling Services · Remote",
@@ -125,7 +136,7 @@ export default function About() {
 
         <div className="border-t-[0.5px] border-t-border dark:border-t-border-dark" />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-6">
 
           {/* Experience */}
           <SectionReveal delay={0.04}>
@@ -168,65 +179,68 @@ export default function About() {
             </div>
           </SectionReveal>
 
-          {/* Education */}
-          <SectionReveal delay={0.08}>
-            <p className="font-mono text-[9px] uppercase tracking-[0.17em] text-text-hint dark:text-text-dark-hint mb-3">
-              Education
-            </p>
-            <div className="space-y-3">
-              {education.map((edu) => (
-                <div
-                  key={edu.school}
-                  className="p-4 rounded-lg bg-surface dark:bg-surface-dark border-[0.5px] border-border dark:border-border-dark shadow-card dark:shadow-none hover:border-border-hover dark:hover:border-border-dark-hover transition-colors duration-150"
-                >
-                  <p className="font-sans font-medium text-sm text-text-primary dark:text-text-dark-primary">
-                    {edu.school}
-                  </p>
-                  <p className="font-sans font-light text-xs text-text-secondary dark:text-text-dark-secondary mt-0.5">
-                    {edu.degree}
-                  </p>
-                  <p className="font-mono text-[10px] text-text-muted dark:text-text-dark-muted mt-0.5">
-                    {edu.sub}
-                  </p>
-                  <div className="flex items-center justify-between mt-2">
-                    <span className="font-mono text-[10px] text-text-muted dark:text-text-dark-muted">
-                      {edu.period}
-                    </span>
-                    {edu.note && (
-                      <span className="font-mono text-[10px] text-accent">
-                        {edu.note}
+          {/* Education + Achievements */}
+          <div className="space-y-8">
+            {/* Education */}
+            <SectionReveal delay={0.08}>
+              <p className="font-mono text-[9px] uppercase tracking-[0.17em] text-text-hint dark:text-text-dark-hint mb-3">
+                Education
+              </p>
+              <div className="space-y-3">
+                {education.map((edu) => (
+                  <div
+                    key={edu.school}
+                    className="p-4 rounded-lg bg-surface dark:bg-surface-dark border-[0.5px] border-border dark:border-border-dark shadow-card dark:shadow-none hover:border-border-hover dark:hover:border-border-dark-hover transition-colors duration-150"
+                  >
+                    <p className="font-sans font-medium text-sm text-text-primary dark:text-text-dark-primary">
+                      {edu.school}
+                    </p>
+                    <p className="font-sans font-light text-xs text-text-secondary dark:text-text-dark-secondary mt-0.5">
+                      {edu.degree}
+                    </p>
+                    <p className="font-mono text-[10px] text-text-muted dark:text-text-dark-muted mt-0.5">
+                      {edu.sub}
+                    </p>
+                    <div className="flex items-center justify-between mt-2">
+                      <span className="font-mono text-[10px] text-text-muted dark:text-text-dark-muted">
+                        {edu.period}
                       </span>
-                    )}
+                      {edu.note && (
+                        <span className="font-mono text-[10px] text-accent">
+                          {edu.note}
+                        </span>
+                      )}
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
-          </SectionReveal>
+                ))}
+              </div>
+            </SectionReveal>
 
-          {/* Achievements */}
-          <SectionReveal delay={0.12}>
-            <p className="font-mono text-[9px] uppercase tracking-[0.17em] text-text-hint dark:text-text-dark-hint mb-3">
-              Achievements
-            </p>
-            <div className="space-y-2">
-              {achievements.map((item) => (
-                <div
-                  key={item.title}
-                  className="flex items-center justify-between p-3 rounded-md bg-surface dark:bg-surface-dark border-[0.5px] border-border dark:border-border-dark shadow-card dark:shadow-none hover:border-border-hover dark:hover:border-border-dark-hover transition-colors duration-150"
-                >
-                  <div className="flex items-center gap-3">
-                    <Trophy size={13} className="text-accent shrink-0" />
-                    <span className="font-sans font-light text-[13px] text-text-secondary dark:text-text-dark-secondary">
-                      {item.title}
+            {/* Achievements */}
+            <SectionReveal delay={0.12}>
+              <p className="font-mono text-[9px] uppercase tracking-[0.17em] text-text-hint dark:text-text-dark-hint mb-3">
+                Achievements
+              </p>
+              <div className="space-y-2">
+                {achievements.map((item) => (
+                  <div
+                    key={item.title}
+                    className="flex items-center justify-between p-3 rounded-md bg-surface dark:bg-surface-dark border-[0.5px] border-border dark:border-border-dark shadow-card dark:shadow-none hover:border-border-hover dark:hover:border-border-dark-hover transition-colors duration-150"
+                  >
+                    <div className="flex items-center gap-3">
+                      <Trophy size={13} className="text-accent shrink-0" />
+                      <span className="font-sans font-light text-[13px] text-text-secondary dark:text-text-dark-secondary">
+                        {item.title}
+                      </span>
+                    </div>
+                    <span className="font-mono text-[10px] text-text-muted dark:text-text-dark-muted shrink-0 ml-3">
+                      {item.year}
                     </span>
                   </div>
-                  <span className="font-mono text-[10px] text-text-muted dark:text-text-dark-muted shrink-0 ml-3">
-                    {item.year}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </SectionReveal>
+                ))}
+              </div>
+            </SectionReveal>
+          </div>
 
         </div>
       </div>
