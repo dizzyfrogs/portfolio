@@ -65,6 +65,7 @@ const education = [
 const achievements = [
   { title: "1st Place - ODU CSGS Hackathon", year: "2026" },
   { title: "1st Place - VCU RAM CTF", year: "2025" },
+  { title: "3rd Place - TechSTL Code 'Til Dawn Hackathon", year: "2026" },
   { title: "Dean's List", year: "Germanna, ODU" },
 ];
 
