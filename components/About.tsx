@@ -49,7 +49,7 @@ const education = [
   {
     school: "Old Dominion University",
     degree: "B.S. Computer Science",
-    sub: "Minor: Cybersecurity · 4.0 GPA",
+    sub: "4.0 GPA · Expected May 2027",
     period: "2025 - 2027",
     note: "Dean's List",
   },
