@@ -63,10 +63,10 @@ const education = [
 ];
 
 const achievements = [
-  { title: "1st Place - ODU CSGS Hackathon", year: "2026" },
-  { title: "1st Place - VCU RAM CTF", year: "2025" },
-  { title: "3rd Place - TechSTL Code 'Til Dawn Hackathon", year: "2026" },
-  { title: "Dean's List", year: "Germanna, ODU" },
+  { title: "1st Place - ODU CSGS Hackathon", year: "2026", description: "Built Glean, a campus food-waste tracking and redistribution platform connecting kitchen staff, managers, and food banks." },
+  { title: "1st Place - VCU RAM CTF", year: "2025", description: "Took first in Virginia Commonwealth University's Capture The Flag security competition, solving challenges across web, crypto, and reverse-engineering." },
+  { title: "3rd Place - TechSTL Code 'Til Dawn Hackathon", year: "2026", description: "Built Resonance, an iOS breathing pacer that uses the camera to verify real-time breathing through physiological monitoring." },
+  { title: "Dean's List", year: "Germanna, ODU", description: "Consistently recognized for academic standing at both institutions." },
 ];
 
 function SectionReveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
@@ -226,17 +226,24 @@ export default function About() {
                 {achievements.map((item) => (
                   <div
                     key={item.title}
-                    className="flex items-center justify-between p-3 rounded-md bg-surface dark:bg-surface-dark border-[0.5px] border-border dark:border-border-dark shadow-card dark:shadow-none hover:border-border-hover dark:hover:border-border-dark-hover transition-colors duration-150"
+                    className="p-3 rounded-md bg-surface dark:bg-surface-dark border-[0.5px] border-border dark:border-border-dark shadow-card dark:shadow-none hover:border-border-hover dark:hover:border-border-dark-hover transition-colors duration-150"
                   >
-                    <div className="flex items-center gap-3">
-                      <Trophy size={13} className="text-accent shrink-0" />
-                      <span className="font-sans font-light text-[13px] text-text-secondary dark:text-text-dark-secondary">
-                        {item.title}
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <Trophy size={13} className="text-accent shrink-0" />
+                        <span className="font-sans font-light text-[13px] text-text-secondary dark:text-text-dark-secondary">
+                          {item.title}
+                        </span>
+                      </div>
+                      <span className="font-mono text-[10px] text-text-muted dark:text-text-dark-muted shrink-0 ml-3">
+                        {item.year}
                       </span>
                     </div>
-                    <span className="font-mono text-[10px] text-text-muted dark:text-text-dark-muted shrink-0 ml-3">
-                      {item.year}
-                    </span>
+                    {item.description && (
+                      <p className="font-sans font-light text-[12px] text-text-secondary dark:text-text-dark-secondary leading-relaxed mt-2 pl-[25px]">
+                        {item.description}
+                      </p>
+                    )}
                   </div>
                 ))}
               </div>
