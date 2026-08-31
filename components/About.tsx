@@ -33,8 +33,8 @@ const experience = [
     ],
   },
   {
-    role: "Software Engineer Intern",
-    company: "Early-Stage Stealth Startup",
+    role: "Contract Software Engineer",
+    company: "Early-Stage Startup",
     type: "Scheduling Services · Remote",
     period: "Apr 2025 - Jul 2025",
     bullets: [
