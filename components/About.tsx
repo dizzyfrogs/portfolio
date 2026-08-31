@@ -27,9 +27,9 @@ const experience = [
     type: "Auto Dealership · St. Louis, MO",
     period: "Jul 2026 - Present",
     bullets: [
-      "Built MAGIC, a full-stack Next.js + TypeScript internal tool that auto-generates filled PDF sale documents, replacing the dealership's manual paperwork process.",
-      "Engineered a Prisma + PostgreSQL backend with NextAuth and role-based access, plus a CLI pipeline that syncs DealerCenter inventory exports into a shared database.",
-      "Integrated the OpenAI API to power an AI assistant for natural-language inventory queries and marketing-listing generation.",
+      "Built MAGIC, a full-stack Next.js + TypeScript internal tool deployed across three dealership locations, auto-generating filled PDF sale documents and replacing the dealership's manual paperwork process.",
+      "Engineered a Prisma + PostgreSQL backend with NextAuth and role-based access, plus a CLI pipeline that syncs DealerCenter inventory, sales, and inspection exports into a shared database for instant vehicle lookup.",
+      "Shipped an owner-facing analytics dashboard surfacing sales and inventory trends, and integrated the OpenAI API for natural-language inventory queries and listing generation.",
     ],
   },
   {
@@ -38,9 +38,10 @@ const experience = [
     type: "Scheduling Services · Remote",
     period: "Apr 2025 - Jul 2025",
     bullets: [
-      "Built Clockwork, a cross-platform React Native + TypeScript app unifying shift viewing and time-off requests for a 30-person team.",
-      "Engineered a Go (Gin) + PostgreSQL backend with Auth0 and role-based access control for admins, managers, and employees.",
-      "Designed a relational schema with reusable shift templates that cut managers' scheduling time in half.",
+      "Replaced scattered scheduling tools with a unified cross-platform app built with React Native and TypeScript, letting employees view shifts and submit time-off requests in one place.",
+      "Ensured secure, reliable data management by engineering a Go (Gin) + PostgreSQL backend with Auth0 to handle sensitive scheduling data for a 30-person team.",
+      "Streamlined access control with role-based access control, delivering tailored interfaces for company admins, managers, and employees.",
+      "Cut managers' scheduling time in half by designing a relational schema supporting reusable templates that auto-fill roles based on employee availability.",
     ],
   },
 ];
