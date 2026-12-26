@@ -34,26 +34,25 @@ export default function ThemeToggle() {
     }
   };
 
-  if (!mounted) return <div className="w-[88px] h-8" />;
+  if (!mounted) return <div className="w-[84px] h-7" />;
 
   const options: { value: Theme; icon: React.ReactNode }[] = [
-    { value: "light", icon: <Sun size={13} /> },
-    { value: "system", icon: <Monitor size={13} /> },
-    { value: "dark", icon: <Moon size={13} /> },
+    { value: "light", icon: <Sun size={15} /> },
+    { value: "system", icon: <Monitor size={15} /> },
+    { value: "dark", icon: <Moon size={15} /> },
   ];
 
   return (
-    <div className="flex items-center gap-0 bg-surface-secondary dark:bg-surface-dark-secondary border-thin border-border dark:border-border-dark rounded-md p-[3px]">
+    <div className="flex items-center">
       {options.map(({ value, icon }) => (
         <button
           key={value}
           onClick={() => applyTheme(value)}
-          className={`flex items-center justify-center w-7 h-[26px] rounded-[6px] transition-colors duration-150 ${
-            theme === value
-              ? "bg-surface dark:bg-surface-dark text-text-primary dark:text-text-dark-primary shadow-card"
-              : "text-text-muted dark:text-text-dark-muted hover:text-text-secondary dark:hover:text-text-dark-secondary"
+          className={`flex items-center justify-center w-7 h-7 ${
+            theme === value ? "text-accent" : "text-muted hover:text-ink"
           }`}
-          aria-label={value}
+          aria-label={`${value} theme`}
+          aria-pressed={theme === value}
         >
           {icon}
         </button>

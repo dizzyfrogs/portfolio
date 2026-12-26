@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
-import About from "@/components/About";
+import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
 import Footer from "@/components/Footer";
 
@@ -36,9 +36,9 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
       />
       <Nav />
-      <main>
+      <main className="max-w-4xl mx-auto px-5 md:px-8">
         <Hero />
-        <About />
+        <Experience />
         <Projects />
       </main>
       <Footer />

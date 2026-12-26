@@ -7,9 +7,9 @@ export default function BlogLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-canvas dark:bg-canvas-dark flex flex-col">
+    <div className="min-h-screen flex flex-col">
       <Nav />
-      <main className="flex-1">{children}</main>
+      <main className="flex-1 w-full max-w-4xl mx-auto px-5 md:px-8">{children}</main>
       <Footer />
     </div>
   );

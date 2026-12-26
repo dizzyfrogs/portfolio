@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
-import { GeistSans } from "geist/font/sans";
-import { DM_Mono } from "next/font/google";
+import { DM_Mono, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
+
+const sans = Schibsted_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
 
 const dmMono = DM_Mono({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
+  weight: "400",
   variable: "--font-dm-mono",
   display: "swap",
 });
@@ -72,7 +77,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${GeistSans.variable} ${dmMono.variable} font-sans antialiased bg-canvas dark:bg-canvas-dark text-text-primary dark:text-text-dark-primary transition-colors duration-150`}
+        className={`${sans.variable} ${dmMono.variable} font-sans antialiased bg-paper text-ink`}
       >
         {children}
       </body>

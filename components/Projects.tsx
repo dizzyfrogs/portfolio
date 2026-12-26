@@ -1,150 +1,186 @@
-"use client";
+import Image from "next/image";
 
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import ProjectCard, { type Project } from "./ProjectCard";
+interface Project {
+  name: string;
+  description: string;
+  tech: string;
+  code?: string;
+  live?: string;
+}
 
-const projects: Project[] = [
+interface FeaturedProject extends Project {
+  image: { src: string; width: number; height: number };
+}
+
+const featured: FeaturedProject[] = [
   {
     name: "AlgoJournal",
-    description: "DSA spaced repetition app for practicing algorithms with intelligent scheduling.",
-    tech: ["Next.js", "TypeScript", "Tailwind", "Prisma", "Supabase", "Clerk"],
+    description:
+      "Spaced repetition for LeetCode. Log the problems you solve and it schedules each one for review before you forget it.",
+    tech: "Next.js, TypeScript, Tailwind, Prisma, Supabase, Clerk",
     live: "https://algojournal.dev/",
-    image: "/projects/algojournal.png",
-  },
-  {
-    name: "Clockwork",
-    description: "Employee scheduling platform with real-time shift management and conflict resolution.",
-    tech: ["React Native", "Expo", "TypeScript", "Go", "Gin", "PostgreSQL", "Auth0"],
-    image: "/projects/clockwork.png",
-  },
-  {
-    name: "ChunkLog",
-    description: "Calorie and weight tracking app with a minimal interface and local-first data storage.",
-    tech: ["FastAPI", "React", "SQLite", "Docker"],
-    code: "https://github.com/dizzyfrogs/chunklog",
-    image: "/projects/chunklog.png",
-  },
-  {
-    name: "Stagstation",
-    description: "Cross-platform save file manager for organizing and backing up game saves.",
-    tech: ["Electron", "React", "JavaScript"],
-    code: "https://github.com/dizzyfrogs/stagstation",
-    image: "/projects/stagstation.png",
-  },
-  {
-    name: "Nova",
-    description: "Local AI terminal assistant powered by Ollama with token-by-token streaming, markdown rendering, and configurable profiles for different use cases.",
-    tech: ["Python", "Ollama", "CLI"],
-    code: "https://github.com/dizzyfrogs/nova",
-    image: "/projects/nova.png",
+    image: { src: "/projects/algojournal.png", width: 1200, height: 630 },
   },
   {
     name: "Glean",
-    description: "Campus food waste tracking and redistribution platform connecting kitchen staff, managers, and food banks - built at ODU Hackathon 2026.",
-    tech: ["Next.js", "TypeScript", "Tailwind", "Zustand", "OpenAI"],
+    description:
+      "Tracks food waste in campus kitchens and connects staff and managers with local food banks. Won first place at ODU's 2026 hackathon.",
+    tech: "Next.js, TypeScript, Tailwind, Zustand, OpenAI",
     code: "https://github.com/dizzyfrogs/glean",
-    image: "/projects/glean.png",
+    image: { src: "/projects/glean.png", width: 900, height: 413 },
   },
   {
     name: "Resonance",
-    description: "iOS breathing pacer that uses your camera to verify you're actually breathing through real-time physiological monitoring - built at TechSTL Code 'Til Dawn Hackathon 2026.",
-    tech: ["Swift", "SwiftUI"],
+    description:
+      "An iOS breathing pacer that uses the camera to check you're actually breathing. Took third at TechSTL's Code 'Til Dawn hackathon in 2026.",
+    tech: "Swift, SwiftUI",
     code: "https://github.com/dizzyfrogs/resonance",
-    image: "/projects/resonance.png",
+    image: { src: "/projects/resonance.png", width: 827, height: 904 },
   },
   {
-    name: "CoordBoard",
-    description: "PaperMC plugin for in-game coordinate sharing between players.",
-    tech: ["Java"],
-    code: "https://github.com/dizzyfrogs/CoordBoard",
-    image: "/projects/coordboard.png",
-  },
-  {
-    name: "Forgotten Rifts",
-    description: "PaperMC plugin adding a magical portal system with color-coded frequency pairing and command-free activation via Spectral Arrows.",
-    tech: ["Java"],
-    code: "https://github.com/dizzyfrogs/forgottenrifts",
-    image: "/projects/forgottenrifts.png",
-  },
-  {
-    name: "Hevy Engagement Bot",
-    description: "Modular CLI automation tool for interacting with the Hevy fitness API.",
-    tech: ["Python", "CLI", "API"],
-    code: "https://github.com/dizzyfrogs/hevy-engagement-bot",
-    image: "/projects/hevy.png",
-  },
-  {
-    name: "No GPU, Just Math",
-    description: "CPU-only 3D renderer that runs entirely in the terminal using raw math.",
-    tech: ["Python", "CLI"],
-    code: "https://github.com/dizzyfrogs/no-gpu-just-math",
-    image: "/projects/nogpu.png",
-  },
-  {
-    name: "BrainPy",
-    description: "A BF interpreter written in Python with CLI support.",
-    tech: ["Python", "CLI"],
-    code: "https://github.com/dizzyfrogs/brainpy",
-    image: "/projects/brainpy.png",
-  },
-  {
-    name: "MineZora Landing Page",
-    description: "Landing page for a Hytale community server.",
-    tech: ["HTML", "CSS", "JS"],
-    code: "https://github.com/1stDestroyer/minezora-website",
-    live: "https://minezora.com",
-    image: "/projects/minezora.png",
-  },
-  {
-    name: "Encrypted Tic-Tac-Toe",
-    description: "CLI tic-tac-toe game with encrypted board state using cryptographic primitives.",
-    tech: ["Python", "CLI"],
-    code: "https://github.com/dizzyfrogs/encrypted-tic-tac-toe",
-    image: "/projects/tictactoe.png",
-  },
-  {
-    name: "MCAT Mentor Landing Page",
-    description: "Marketing landing page for an MCAT tutoring service.",
-    tech: ["HTML", "CSS", "JS"],
-    code: "https://github.com/mcatmentor/website",
-    live: "https://mcatmentor.org",
-    image: "/projects/mcatmentor.png",
+    name: "Stagstation",
+    description: "A desktop app for editing, converting and backing up Hollow Knight and Silksong saves.",
+    tech: "Electron, React, JavaScript",
+    code: "https://github.com/dizzyfrogs/stagstation",
+    image: { src: "/projects/stagstation.png", width: 1122, height: 808 },
   },
 ];
 
-function ProjectReveal({ children, delay }: { children: React.ReactNode; delay: number }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
+const others: Project[] = [
+  {
+    name: "Clockwork",
+    description: "Employee scheduling app that handles shifts and catches conflicts.",
+    tech: "React Native, Expo, TypeScript, Go, Gin, PostgreSQL, Auth0",
+  },
+  {
+    name: "Nova",
+    description: "An AI assistant for the terminal that runs on local models, with a profile for each kind of task.",
+    tech: "Python, Ollama",
+    code: "https://github.com/dizzyfrogs/nova",
+  },
+  {
+    name: "ChunkLog",
+    description: "Calorie and weight tracker that keeps your data on your own machine.",
+    tech: "FastAPI, React, SQLite, Docker",
+    code: "https://github.com/dizzyfrogs/chunklog",
+  },
+  {
+    name: "No GPU, Just Math",
+    description: "A 3D renderer that runs in the terminal, entirely on the CPU.",
+    tech: "Python",
+    code: "https://github.com/dizzyfrogs/no-gpu-just-math",
+  },
+  {
+    name: "Forgotten Rifts",
+    description: "Minecraft plugin that adds portals you pair by color and open with a Spectral Arrow.",
+    tech: "Java, PaperMC",
+    code: "https://github.com/dizzyfrogs/forgottenrifts",
+  },
+  {
+    name: "CoordBoard",
+    description: "Minecraft plugin for sharing coordinates with other players in-game.",
+    tech: "Java, PaperMC",
+    code: "https://github.com/dizzyfrogs/CoordBoard",
+  },
+  {
+    name: "Hevy Engagement Bot",
+    description: "Command-line bot for the Hevy fitness API.",
+    tech: "Python",
+    code: "https://github.com/dizzyfrogs/hevy-engagement-bot",
+  },
+  {
+    name: "BrainPy",
+    description: "A BF interpreter.",
+    tech: "Python",
+    code: "https://github.com/dizzyfrogs/brainpy",
+  },
+  {
+    name: "Encrypted Tic-Tac-Toe",
+    description: "Tic-tac-toe in the terminal, with moves sent as encrypted strings.",
+    tech: "Python",
+    code: "https://github.com/dizzyfrogs/encrypted-tic-tac-toe",
+  },
+  {
+    name: "MineZora",
+    description: "Landing page for a Hytale community server.",
+    tech: "HTML, CSS, JS",
+    code: "https://github.com/1stDestroyer/minezora-website",
+    live: "https://minezora.com",
+  },
+  {
+    name: "MCAT Mentor",
+    description: "Landing page for an MCAT tutoring service.",
+    tech: "HTML, CSS, JS",
+    code: "https://github.com/mcatmentor/website",
+    live: "https://mcatmentor.org",
+  },
+];
+
+function ProjectLinks({ project }: { project: Project }) {
+  const links = [
+    ["Site", project.live],
+    ["Code", project.code],
+  ].filter(([, href]) => href);
+  if (!links.length) return null;
 
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 14 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay }}
-    >
-      {children}
-    </motion.div>
+    <p className="flex gap-4">
+      {links.map(([label, href]) => (
+        <a
+          key={label}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${project.name} ${label?.toLowerCase()}`}
+          className="link"
+        >
+          {label}
+        </a>
+      ))}
+    </p>
   );
 }
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-24 px-4 md:px-6 bg-surface-secondary dark:bg-surface-dark-secondary">
-      <div className="max-w-5xl mx-auto">
-        <ProjectReveal delay={0}>
-          <p className="section-label mb-8">Projects</p>
-        </ProjectReveal>
+    <section id="projects" className="scroll-mt-8 pb-20 md:pb-28">
+      <h2 className="section-heading mb-8">Projects</h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {projects.map((project, i) => (
-            <ProjectReveal key={project.name} delay={Math.min(i * 0.04, 0.25)}>
-              <ProjectCard project={project} />
-            </ProjectReveal>
-          ))}
-        </div>
+      <div className="space-y-14 mb-20">
+        {featured.map((project) => (
+          <article key={project.name} className="grid md:grid-cols-[1.35fr_1fr] gap-x-10 gap-y-5 items-start">
+            <Image
+              {...project.image}
+              alt={`Screenshot of ${project.name}`}
+              sizes="(max-width: 768px) 100vw, 480px"
+              className="w-full h-auto border border-line"
+            />
+            <div className="space-y-3">
+              <h3 className="text-2xl font-bold tracking-tight">{project.name}</h3>
+              <p className="leading-relaxed">{project.description}</p>
+              <p className="text-muted">{project.tech}</p>
+              <ProjectLinks project={project} />
+            </div>
+          </article>
+        ))}
       </div>
+
+      <h3 className="text-xl font-bold mb-2">Smaller things and older work</h3>
+      <ul>
+        {others.map((project) => (
+          <li
+            key={project.name}
+            className="py-4 border-b border-line last:border-b-0 grid md:grid-cols-[12rem_1fr_6rem] gap-x-8 gap-y-1"
+          >
+            <h4 className="font-bold">{project.name}</h4>
+            <div>
+              <p>{project.description}</p>
+              <p className="text-muted">{project.tech}</p>
+            </div>
+            <ProjectLinks project={project} />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
