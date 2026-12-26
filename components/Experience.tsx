@@ -1,3 +1,5 @@
+import AsciiCube from "./AsciiCube";
+
 const experience = [
   {
     role: "Software Developer",
@@ -88,15 +90,18 @@ export default function Experience() {
         </div>
       </section>
 
-      <section>
-        <h2 className="section-heading mb-8">Education</h2>
-        <div className="space-y-6">
-          {education.map((edu) => (
-            <Row key={edu.school} aside={edu.period}>
-              <h3 className="text-lg font-bold leading-snug">{edu.school}</h3>
-              <p>{edu.detail}</p>
-            </Row>
-          ))}
+      <section className="flow-root md:grid md:grid-cols-[1fr_240px] md:gap-8 items-center">
+        <AsciiCube />
+        <div>
+          <h2 className="section-heading mb-8">Education</h2>
+          <div className="space-y-6">
+            {education.map((edu) => (
+              <Row key={edu.school} aside={edu.period}>
+                <h3 className="text-lg font-bold leading-snug">{edu.school}</h3>
+                <p>{edu.detail}</p>
+              </Row>
+            ))}
+          </div>
         </div>
       </section>
 

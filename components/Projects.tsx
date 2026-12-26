@@ -22,6 +22,21 @@ const featured: FeaturedProject[] = [
     image: { src: "/projects/algojournal.png", width: 1200, height: 630 },
   },
   {
+    name: "Clockwork",
+    description:
+      "An employee scheduling app that keeps shifts up to date in real time and sorts out conflicts between them.",
+    tech: "React Native, Expo, TypeScript, Go, Gin, PostgreSQL, Auth0",
+    image: { src: "/projects/clockwork.png", width: 459, height: 544 },
+  },
+  {
+    name: "ChunkLog",
+    description:
+      "A calorie and weight tracker I host myself. I made it because I didn't want a company knowing things about my body, then gave my friends access.",
+    tech: "FastAPI, React, SQLite, Docker",
+    code: "https://github.com/dizzyfrogs/chunklog",
+    image: { src: "/projects/chunklog.png", width: 1290, height: 1361 },
+  },
+  {
     name: "Glean",
     description:
       "Tracks food waste in campus kitchens and connects staff and managers with local food banks. Won first place at ODU's 2026 hackathon.",
@@ -29,40 +44,27 @@ const featured: FeaturedProject[] = [
     code: "https://github.com/dizzyfrogs/glean",
     image: { src: "/projects/glean.png", width: 900, height: 413 },
   },
+];
+
+const others: Project[] = [
   {
     name: "Resonance",
     description:
       "An iOS breathing pacer that uses the camera to check you're actually breathing. Took third at TechSTL's Code 'Til Dawn hackathon in 2026.",
     tech: "Swift, SwiftUI",
     code: "https://github.com/dizzyfrogs/resonance",
-    image: { src: "/projects/resonance.png", width: 827, height: 904 },
   },
   {
     name: "Stagstation",
     description: "A desktop app for editing, converting and backing up Hollow Knight and Silksong saves.",
     tech: "Electron, React, JavaScript",
     code: "https://github.com/dizzyfrogs/stagstation",
-    image: { src: "/projects/stagstation.png", width: 1122, height: 808 },
-  },
-];
-
-const others: Project[] = [
-  {
-    name: "Clockwork",
-    description: "Employee scheduling app that handles shifts and catches conflicts.",
-    tech: "React Native, Expo, TypeScript, Go, Gin, PostgreSQL, Auth0",
   },
   {
     name: "Nova",
     description: "An AI assistant for the terminal that runs on local models, with a profile for each kind of task.",
     tech: "Python, Ollama",
     code: "https://github.com/dizzyfrogs/nova",
-  },
-  {
-    name: "ChunkLog",
-    description: "Calorie and weight tracker that keeps your data on your own machine.",
-    tech: "FastAPI, React, SQLite, Docker",
-    code: "https://github.com/dizzyfrogs/chunklog",
   },
   {
     name: "No GPU, Just Math",
@@ -149,12 +151,13 @@ export default function Projects() {
       <div className="space-y-14 mb-20">
         {featured.map((project) => (
           <article key={project.name} className="grid md:grid-cols-[1.35fr_1fr] gap-x-10 gap-y-5 items-start">
-            <Image
-              {...project.image}
-              alt={`Screenshot of ${project.name}`}
-              sizes="(max-width: 768px) 100vw, 480px"
-              className="w-full h-auto border border-line"
-            />
+            <div className="border border-line bg-line/30 flex justify-center">
+              <Image
+                {...project.image}
+                alt={`Screenshot of ${project.name}`}
+                className={project.image.height > project.image.width ? "h-80 w-auto" : "w-full h-auto"}
+              />
+            </div>
             <div className="space-y-3">
               <h3 className="text-2xl font-bold tracking-tight">{project.name}</h3>
               <p className="leading-relaxed">{project.description}</p>

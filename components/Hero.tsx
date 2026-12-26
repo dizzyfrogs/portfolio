@@ -7,7 +7,15 @@ export default function Hero() {
       <h1 className="h-[270px] md:h-[330px] flex items-end text-5xl md:text-8xl font-extrabold tracking-[-0.035em] leading-[0.92] mb-8 md:mb-10">
         <span className="md:w-min">Suleiman Mejd</span>
       </h1>
-      <div className="grid md:grid-cols-[1fr_280px] gap-10 md:gap-14 items-start">
+      <div className="flow-root md:grid md:grid-cols-[1fr_280px] md:gap-14 items-start">
+        <Image
+          src="/avatar.jpg"
+          alt="Suleiman holding two orange kittens"
+          width={960}
+          height={960}
+          priority
+          className="rounded-full float-right w-32 sm:w-48 ml-4 mb-2 mt-1.5 md:order-last md:w-full md:m-0"
+        />
         <div>
           <div className="space-y-4 text-lg leading-relaxed max-w-[34rem] mb-7">
             <p>
@@ -35,15 +43,6 @@ export default function Hero() {
           </div>
           <ContactLinks />
         </div>
-
-        <Image
-          src="/avatar.jpg"
-          alt="Suleiman holding two orange kittens"
-          width={960}
-          height={960}
-          priority
-          className="w-56 md:w-full"
-        />
       </div>
     </section>
   );
