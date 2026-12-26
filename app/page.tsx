@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
+import BlackHole from "@/components/BlackHole";
 import Hero from "@/components/Hero";
 import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
@@ -35,9 +36,14 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
       />
-      <Nav />
+      <div className="relative overflow-x-clip">
+        <BlackHole />
+        <div className="relative">
+          <Nav />
+          <Hero />
+        </div>
+      </div>
       <main className="max-w-4xl mx-auto px-5 md:px-8">
-        <Hero />
         <Experience />
         <Projects />
       </main>

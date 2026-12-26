@@ -55,7 +55,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -63,12 +63,9 @@ export default function RootLayout({
               (function() {
                 try {
                   var stored = localStorage.getItem('theme');
-                  if (stored === 'dark') {
-                    document.documentElement.classList.add('dark');
-                  } else if (stored === 'light') {
+                  var systemLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+                  if (stored === 'light' || (stored === 'system' && systemLight)) {
                     document.documentElement.classList.remove('dark');
-                  } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                    document.documentElement.classList.add('dark');
                   }
                 } catch(e) {}
               })();
