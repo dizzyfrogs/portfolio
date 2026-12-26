@@ -26,6 +26,11 @@ export default function Hero() {
             </a>{" "}
             and never touches the GPU.
           </p>
+          <p>
+            If there&apos;s a guitar around, I&apos;ll end up playing &ldquo;Bloom&rdquo; by The Paper
+            Kites. I play a lot of Wraith in Deadlock, and back when I was still cubing my best solve
+            was 18 seconds.
+          </p>
         </div>
         <ContactLinks />
       </div>

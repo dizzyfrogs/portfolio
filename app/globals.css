@@ -46,6 +46,18 @@
     @apply text-2xl md:text-3xl font-bold tracking-tight;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .chess-slide {
+      animation: chess-slide 220ms ease-out;
+    }
+  }
+
+  @keyframes chess-slide {
+    from {
+      transform: translate(var(--dx), var(--dy));
+    }
+  }
+
   .prose-blog {
     --tw-prose-body: rgb(var(--ink));
     --tw-prose-headings: rgb(var(--ink));
